@@ -12,9 +12,12 @@ access_vars = [
     'lahunv1share', 'lahunv10share',
 ]
 outcomes = ['depression', 'mental_distress']
+
+df['median_hh_income_10k'] = df['acs_median_hh_income'] / 10_000
+
 acs_controls = [
     'acs_poverty_rate',
-    'acs_median_hh_income', 'acs_pct_bachelors_plus',
+    'median_hh_income_10k', 'acs_pct_bachelors_plus',
     'acs_unemployment_rate', 'acs_pct_no_vehicle'
 ]
 
@@ -40,5 +43,16 @@ for outcome in outcomes:
     result = model.fit(reml=True)
     results[outcome] = result
 
-    print(f"\nConverged: {result.converged}")
-    print(result.summary())
+    #print(f"\nConverged: {result.converged}")
+    #print(result.summary())
+
+summary_tables = {
+    outcome: result.summary().tables[1].copy()
+    for outcome, result in results.items()
+}
+
+depression_df = summary_tables["depression"]
+mental_distress_df = summary_tables["mental_distress"]
+
+print(depression_df)
+print(mental_distress_df)
