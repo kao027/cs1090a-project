@@ -1,7 +1,5 @@
 import pandas as pd
 
-
-
 df = pd.read_parquet("data/processed/tracts_merged.parquet")  # needs pyarrow: pip install pyarrow
 
 """Clean tracts_merged.parquet -> data/processed/tracts_clean.parquet"""
